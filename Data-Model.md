@@ -16,13 +16,15 @@ To keep things simple, people do not have contact information directly associate
 A group is one unit of people. A group can contain any number of people but must contain at least one person indicated as the primary contact. Groups are typed to allow selective sets to be used, e.g. member households, religious school families, donors, etc. A group can have more than one type.
 ## Property
 * id - an assigned unique numeric id that will never be reused.
-* addresses [ an array of
-** Mailing name - a name used in sending postal mail to the group. Defaults to the first two people. If the first two people share the same last name it will default to firstname1 and firstname2 lastname. For other kinds of groups this would be the company name
-** Address 1 - First line of the postal address
-** Address 2 - Second line of the postal address
-** City
-** State
-** Zip
-
-* Phone - primary phone to contact the group
-* Email - primary email to contact the group
+* types { name }
+* people { person_id }
+* addresses {
+* address_type - no more than one address must be labelled primary if there are any addresses
+* Mailing name - a name used in sending postal mail to the group. Defaults to the first two people. If the first two people share the same last name it will default to firstname1 and firstname2 lastname. For other kinds of groups this would be the company name
+* Address 1 - First line of the postal address
+* Address 2 - Second line of the postal address
+* City
+* State
+* Zip }
+* phones { phone_number, type } - no more than one must be marked primary
+* emails { email } - no more than one must be marked primary
