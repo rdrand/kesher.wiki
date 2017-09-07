@@ -3,14 +3,17 @@ A person indicates a member, child, donor, relative, ancestor or anyone else. Wh
 To keep things simple, people do not have contact information directly associated with them. Instead, the contact information for a group might be for a person in that group, and if required we can create options to copy some or all of a person's contact info if they change groups.
 ## Properties
 * id - each person is assigned an alphanumeric id. There are a few candidates. One is to use an assigned number, but as this id needs to match up in a mongo database and there's no referential integrity control, this seems less than idea. Email would work for modern people. For older or deceased people first-last-birthyear would likely work well (and could work for modern people as well). While rdms design avoids natural keys like this, for a small database, especially one that needs to be joined from external data, it seems ideal.
-* First name
-* Last name
-* Middle name
-* Birth date (gregorian, hebrew can be derived)
-* Death date (gregorian, hebrew can be derived)
-* Father id
-* Mother id
-* Preferred Pronouns
+* first
+* last
+* middle
+* hebrew
+* birthdate (gregorian, hebrew can be derived)
+* deathdate (gregorian, hebrew can be derived)
+* hebrew_yarhzeit (empty or true if deceased and converting to hebrew date)
+* fatherid
+* motherid
+* pronouns (m/f, other?)
+* greeting (mr, miss, ms, mrs, dr) 
 
 # Group
 A group is one unit of people. A group can contain any number of people but must contain at least one person indicated as the primary contact. Groups are typed to allow selective sets to be used, e.g. member households, religious school families, donors, etc. A group can have more than one type.
@@ -30,3 +33,9 @@ A group is one unit of people. A group can contain any number of people but must
 * City
 * State
 * Zip 
+
+# Contact
+* person_id
+* time (date and time)
+* subject (set of distinct topics, one word such as fundraising, dues, etc)
+* notes
