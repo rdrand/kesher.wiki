@@ -18,13 +18,15 @@ A group is one unit of people. A group can contain any number of people but must
 * id - an assigned unique numeric id that will never be reused.
 * types { name }
 * people { person_id }
-* addresses {
+* addresses { the addresses type below embedded }
+* phones { phone_number, type } - no more than one must be marked primary
+* emails { email } - no more than one must be marked primary
+
+# Address
 * address_type - no more than one address must be labelled primary if there are any addresses
 * Mailing name - a name used in sending postal mail to the group. Defaults to the first two people. If the first two people share the same last name it will default to firstname1 and firstname2 lastname. For other kinds of groups this would be the company name
 * Address 1 - First line of the postal address
 * Address 2 - Second line of the postal address
 * City
 * State
-* Zip }
-* phones { phone_number, type } - no more than one must be marked primary
-* emails { email } - no more than one must be marked primary
+* Zip 
