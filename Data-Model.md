@@ -1,0 +1,28 @@
+# Person
+A person indicates a member, child, donor, relative, ancestor or anyone else. What the person is to the congregation is determined by their relationships, whether a death date is recorded and what kind of group they are part of. 
+To keep things simple, people do not have contact information directly associated with them. Instead, the contact information for a group might be for a person in that group, and if required we can create options to copy some or all of a person's contact info if they change groups.
+## Properties
+* id - each person is assigned an alphanumeric id. There are a few candidates. One is to use an assigned number, but as this id needs to match up in a mongo database and there's no referential integrity control, this seems less than idea. Email would work for modern people. For older or deceased people first-last-birthyear would likely work well (and could work for modern people as well). While rdms design avoids natural keys like this, for a small database, especially one that needs to be joined from external data, it seems ideal.
+* First name
+* Last name
+* Middle name
+* Birth date (gregorian, hebrew can be derived)
+* Death date (gregorian, hebrew can be derived)
+* Father id
+* Mother id
+* Preferred Pronouns
+
+# Group
+A group is one unit of people. A group can contain any number of people but must contain at least one person indicated as the primary contact. Groups are typed to allow selective sets to be used, e.g. member households, religious school families, donors, etc. A group can have more than one type.
+## Property
+* id - an assigned unique numeric id that will never be reused.
+* addresses [ an array of
+** Mailing name - a name used in sending postal mail to the group. Defaults to the first two people. If the first two people share the same last name it will default to firstname1 and firstname2 lastname. For other kinds of groups this would be the company name
+** Address 1 - First line of the postal address
+** Address 2 - Second line of the postal address
+** City
+** State
+** Zip
+
+* Phone - primary phone to contact the group
+* Email - primary email to contact the group
