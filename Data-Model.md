@@ -7,6 +7,7 @@ To keep things simple, people do not have contact information directly associate
 * last
 * middle
 * hebrew
+* groups an array of zero or more groups this person is associated with
 * birthdate (gregorian, hebrew can be derived)
 * deathdate (gregorian, hebrew can be derived)
 * hebrew_yarhzeit (empty or true if deceased and converting to hebrew date)
