@@ -10,17 +10,14 @@ To keep things simple, people do not have contact information directly associate
 * birthdate (gregorian, hebrew can be derived)
 * deathdate (gregorian, hebrew can be derived)
 * hebrew_yarhzeit (empty or true if deceased and converting to hebrew date)
-* fatherid
-* motherid
-* pronouns (m/f, other?)
+* gender (m/f, other?)
 * greeting (mr, miss, ms, mrs, dr) 
 
 # Group
-A group is one unit of people. A group can contain any number of people but must contain at least one person indicated as the primary contact. Groups are typed to allow selective sets to be used, e.g. member households, religious school families, donors, etc. A group can have more than one type.
+A group is one unit of people. A group can contain any number of people. People reference a group to express membership. Groups belong to a single type. Some uses will be small such as member households that may have between one and several associated people, and some groups will be large such as all the yahrzeits or all the donors. 
 
 * id - an assigned unique numeric id that will never be reused.
-* types { name }
-* people { person_id }
+* type integer
 * addresses { the addresses type below embedded }
 * phones { phone_number, type } - no more than one must be marked primary
 * emails { email } - no more than one must be marked primary
